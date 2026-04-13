@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset='utf-8'>
+    <title>Asteroids 3D</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #000;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        #game-over-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 100;
+            pointer-events: none;
+            box-sizing: border-box;
+        }
+
+        .go-top {
+            position: absolute;
+            top: 10vh;
+            left: 0;
+            width: 100%;
+            text-align: center;
+        }
+
+        .go-bottom {
+            position: absolute;
+            bottom: 8vh;
+            left: 0;
+            width: 100%;
+            text-align: center;
+        }
+
+        .glow {
+            font-size: clamp(3rem, 8vw, 5rem);
+            color: #ff0000;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 12px;
+            text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+            animation: flicker 2s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+            20%, 24%, 55% { opacity: 0.3; }
+        }
+
+        .go-top p {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            letter-spacing: 3px;
+        }
+
+        .key {
+            color: #ff0000;
+            border: 2px solid #ff0000;
+            padding: 2px 10px;
+            border-radius: 5px;
+            box-shadow: 0 0 5px #ff0000;
+        }
+
+        #ui-menu {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: flex-start; align-items: center; padding-top: 25vh;
+            background: radial-gradient(circle, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%);
+            z-index: 10; transition: opacity 1s;
+        }
+
+        #btn-play {
+            padding: 1rem 5rem; font-size: 1.5rem; cursor: pointer;
+            background: transparent; color: #00f2ff; border: 2px solid #00f2ff;
+            font-weight: bold; letter-spacing: 5px; transition: 0.3s;
+        }
+
+        #btn-play:hover { background: rgba(0, 242, 255, 0.1); box-shadow: 0 0 20px #00f2ff; }
+    </style>
+</head>
+<body>
+    <div id="container"></div>
+    <!-- Pantalla de inicio -->
+    <div id="ui-menu">
+        <h1 style="color: white; font-size: 4rem; margin-bottom: 2rem; text-shadow: 0 0 20px #00f2ff; text-align: center;">ASTEROIDS 3D</h1>
+        <button id="btn-play" disabled>CARGANDO...</button>
+    </div>
+    <!-- Hud in-game -->
+    <div id="hud" style="display: none;">
+        <div id="score-container" style="position: absolute; top: 20px; right: 40px; color: #00f2ff; font-size: 2rem; text-shadow: 0 0 10px #00f2ff;">0</div>
+        <div id="energy-container" style="position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); width: 600px; height: 12px; border: 2px solid #004400; padding: 2px; background: rgba(0,0,0,0.5);">
+            <div id="energy-bar" style="width: 100%; height: 100%; background: #00ff00; box-shadow: 0 0 10px #00ff00; transition: width 0.2s;"></div>
+        </div>
+    </div>
+    <!-- Pantalla de game over -->
+    <div id="game-over-screen">
+        <div class="go-top">
+            <h1 class="glow">GAME OVER</h1>
+            <p>PULSA <span class="key">R</span> PARA REINTENTAR</p>
+        </div>
+
+        <div class="go-bottom">
+            <span style="color: #00f2ff; font-size: 1.2rem; letter-spacing: 8px; opacity: 0.6; display: block;">FINAL SCORE</span>
+            <div id="final-score" style="color: #00f2ff; font-size: 6rem; text-shadow: 0 0 30px #00f2ff; margin-top: 10px;">0</div>
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.162.0/build/three.module.js",
+            "stats": "https://unpkg.com/three@0.162.0/examples/jsm/libs/stats.module.js",
+            "composer": "https://unpkg.com/three@0.162.0/examples/jsm/postprocessing/EffectComposer.js",
+            "render-pass": "https://unpkg.com/three@0.162.0/examples/jsm/postprocessing/RenderPass.js",
+            "bloom": "https://unpkg.com/three@0.162.0/examples/jsm/postprocessing/UnrealBloomPass.js",
+            "output-pass": "https://unpkg.com/three@0.162.0/examples/jsm/postprocessing/OutputPass.js",
+            "gltf-loader": "https://unpkg.com/three@0.162.0/examples/jsm/loaders/GLTFLoader.js"
+        }
+    }
+    </script>
+
+    <script type="module">
+        import { Game } from './js/Game.js';
+
+        window.initNewGame = () => {
+            if (window.game) {
+                window.game.destroy(); // Limpiar partida anterior si existe
+            }
+            window.game = new Game(); // Crear nueva instancia de partida
+        };
+
+        window.initNewGame();
+    </script>
+</body>
+</html>
